@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apresentação</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #fff6c7, #ffffff, #ffe1e7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 50px;
+      border-radius: 20px;
+      max-width: 800px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 60px;
+      margin: 0;
+      font-weight: 900;
+      animation: floatTitle 3s ease-in-out infinite;
+    }
+    p {
+      font-size: 26px;
+      margin-top: 20px;
+      font-weight: 600;
+      animation: floatText 4s ease-in-out infinite;
+    }
+    @keyframes floatTitle {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes floatText {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+      100% { transform: translateX(0); }
+    }
+    button {
+      margin-top: 30px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff9a8b, #ff6a88);
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.25s;
+    }
+    button:hover {
+      transform: translateY(-4px);
+    }
+    #pagina2 {
+      display: none;
+    }
+    .arrow-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .arrow {
+      font-size: 40px;
+      animation: arrowMove 1s infinite ease-in-out;
+    }
+    @keyframes arrowMove {
+      0% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(10px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div id="pagina1" class="container">
+    <h1>Apresentação</h1>
+    <p>90% concluída...</p>
+    <div class="arrow-box">
+      <div class="arrow">⬇️</div>
+      <button onclick="mostrarPagina2()">CLIQUE AQUI</button>
+    </div>
+  </div>
+
+  <div id="pagina2" class="container">
+    <h1>Parabéns!</h1>
+    <p>O melhor vem agora: <strong>hora de revelar a surpresa.</strong></p>
+  </div>
+
+  <script>
+    function mostrarPagina2() {
+      document.getElementById("pagina1").style.display = "none";
+      document.getElementById("pagina2").style.display = "block";
+    }
+  </script>
+</body>
+</html>
